@@ -1,0 +1,38 @@
+plugins {
+    id 'java'
+    id 'war'
+    id 'org.gretty' version '4.0.3'
+}
+
+group = 'com.bookgetter'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly('jakarta.servlet:jakarta.servlet-api:6.0.0')
+    compileOnly('jakarta.servlet.jsp:jakarta.servlet.jsp-api:3.1.1')
+    implementation('com.google.code.gson:gson:2.10.1')
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+war {
+    archiveFileName = 'BookGetter.war'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+gretty {
+    servletContainer = 'tomcat10'
+    contextPath = '/BookGetter'
+    httpPort = 8080
+}
